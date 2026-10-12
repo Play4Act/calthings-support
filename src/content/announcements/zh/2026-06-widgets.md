@@ -16,4 +16,4 @@ summary: 農曆 Widget、首頁日曆 Widget、辨識結果回報，以及沖煞
 
 ---
 
-如有任何問題或建議，歡迎來信：[play4act.app@gmail.com](mailto:play4act.app@gmail.com)
+如有任何問題或建議，歡迎來信：[support@calthings.app](mailto:support@calthings.app)
