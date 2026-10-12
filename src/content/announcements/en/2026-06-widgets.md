@@ -16,4 +16,4 @@ This update lets you check important info without opening the app, and makes sca
 
 ---
 
-Have questions or feedback? Contact us at [play4act.app@gmail.com](mailto:play4act.app@gmail.com)
+Have questions or feedback? Contact us at [support@calthings.app](mailto:support@calthings.app)

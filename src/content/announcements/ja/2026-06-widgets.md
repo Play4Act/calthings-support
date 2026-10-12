@@ -16,4 +16,4 @@ summary: 旧暦ウィジェット、ホームカレンダーウィジェット�
 
 ---
 
-ご質問やフィードバックは：[play4act.app@gmail.com](mailto:play4act.app@gmail.com)
+ご質問やフィードバックは：[support@calthings.app](mailto:support@calthings.app)
