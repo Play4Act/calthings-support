@@ -40,6 +40,18 @@ interface I18n {
     badges: string[];
     downloadBtn: string;
   };
+  android: {
+    title: string;
+    desc: string;
+    placeholder: string;
+    btn: string;
+    submitting: string;
+    success: string;
+    invalid: string;
+    error: string;
+    unavailable: string;
+    privacy: string;
+  };
   screenshots: {
     title: string;
     items: { title: string; desc: string }[];
@@ -114,6 +126,18 @@ export const t: Record<Lang, I18n> = {
       badges: ['免費下載', '本機儲存', '繁體中文'],
       downloadBtn: 'App Store 下載',
     },
+    android: {
+      title: 'Android 版即將推出',
+      desc: 'Android 版正在開發中。留下 email，上架時第一時間通知你。',
+      placeholder: '你的 email',
+      btn: '通知我',
+      submitting: '送出中…',
+      success: '已加入等候名單！Android 版上架時會通知你。',
+      invalid: '請輸入有效的 email。',
+      error: '送出失敗，請稍後再試。',
+      unavailable: '等候名單尚未開放，請稍後再試。',
+      privacy: '只用來通知 Android 版上架，不會寄送廣告。',
+    },
     screenshots: {
       title: '產品畫面',
       items: [
@@ -183,7 +207,7 @@ export const t: Record<Lang, I18n> = {
     },
     privacy: {
       title: '隱私權政策',
-      updated: '最後更新日期：2026 年 5 月 12 日',
+      updated: '最後更新日期：2026 年 12 月 4 日',
     },
     footer: {
       rights: '© 2026 CalThings. All rights reserved.',
@@ -210,6 +234,18 @@ export const t: Record<Lang, I18n> = {
       tagline: 'POS-style entry × Budget management × Lunar calendar — one iOS app for daily expenses and notes.',
       badges: ['Free Download', 'On-Device Only', 'Multi-Language'],
       downloadBtn: 'Download on App Store',
+    },
+    android: {
+      title: 'Android version coming soon',
+      desc: 'The Android version is in development. Leave your email and we will notify you when it launches.',
+      placeholder: 'Your email',
+      btn: 'Notify me',
+      submitting: 'Submitting…',
+      success: 'You are on the waitlist! We will notify you when the Android version launches.',
+      invalid: 'Please enter a valid email address.',
+      error: 'Submission failed. Please try again later.',
+      unavailable: 'The waitlist is not open yet. Please try again later.',
+      privacy: 'Only used for the Android launch notification — no promotional emails.',
     },
     screenshots: {
       title: 'App Preview',
@@ -280,7 +316,7 @@ export const t: Record<Lang, I18n> = {
     },
     privacy: {
       title: 'Privacy Policy',
-      updated: 'Last updated: May 12, 2026',
+      updated: 'Last updated: December 4, 2026',
     },
     footer: {
       rights: '© 2026 CalThings. All rights reserved.',
@@ -307,6 +343,18 @@ export const t: Record<Lang, I18n> = {
       tagline: 'POS スタイル入力 × 予算管理 × 旧暦対応 — 日々の家計簿とメモがこれひとつで。',
       badges: ['無料ダウンロード', 'ローカル保存', '多言語対応'],
       downloadBtn: 'App Store からダウンロード',
+    },
+    android: {
+      title: 'Android 版は近日公開',
+      desc: 'Android 版を開発中です。メールアドレスを登録すると、公開時にいち早くお知らせします。',
+      placeholder: 'メールアドレス',
+      btn: '通知を受け取る',
+      submitting: '送信中…',
+      success: 'ウェイトリストに登録しました。Android 版公開時にお知らせします。',
+      invalid: '有効なメールアドレスを入力してください。',
+      error: '送信に失敗しました。後でもう一度お試しください。',
+      unavailable: 'ウェイトリストはまだ開放されていません。後でもう一度お試しください。',
+      privacy: 'Android 版公開のお知らせにのみ使用し、広告メールは送りません。',
     },
     screenshots: {
       title: 'アプリプレビュー',
@@ -377,7 +425,7 @@ export const t: Record<Lang, I18n> = {
     },
     privacy: {
       title: 'プライバシーポリシー',
-      updated: '最終更新日：2026年5月12日',
+      updated: '最終更新日：2026年12月4日',
     },
     footer: {
       rights: '© 2026 CalThings. All rights reserved.',

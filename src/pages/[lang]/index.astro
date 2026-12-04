@@ -60,6 +60,61 @@ const APP_STORE_URL = 'https://apps.apple.com/tw/app/calthings/id6757834850';
           </span>
         ))}
       </div>
+
+      <!-- Android waitlist -->
+      <div id="android-waitlist" class="mt-6 mx-auto max-w-md rounded-2xl border border-white/25 bg-white/10 p-4 text-left shadow-lg backdrop-blur-sm">
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 9.5h10v7.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9.5Z"/>
+              <path d="M8 9.5a4 4 0 0 1 8 0"/>
+              <path d="M9 5.5 7.5 3.5M15 5.5l1.5-2"/>
+              <path d="M4.5 11v5M19.5 11v5"/>
+              <path d="M10 12h.01M14 12h.01"/>
+            </svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <h2 class="text-lg font-bold">{i18n.android.title}</h2>
+            <p class="mt-1 text-sm text-white/85">{i18n.android.desc}</p>
+            <form
+              id="android-waitlist-form"
+              class="mt-4"
+              action="/api/android-waitlist"
+              method="post"
+              data-lang={lang}
+              data-submitting={i18n.android.submitting}
+              data-success={i18n.android.success}
+              data-invalid={i18n.android.invalid}
+              data-error={i18n.android.error}
+              data-unavailable={i18n.android.unavailable}
+            >
+              <div class="flex flex-col gap-2 sm:flex-row">
+                <label class="sr-only" for="android-waitlist-email">{i18n.android.placeholder}</label>
+                <input
+                  id="android-waitlist-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder={i18n.android.placeholder}
+                  class="min-w-0 flex-1 rounded-xl border border-white/25 bg-white/95 px-4 py-2.5 text-sm font-medium text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-white focus:ring-2 focus:ring-white/50"
+                />
+                <button
+                  type="submit"
+                  class="rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-ocean-deep shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
+                >
+                  {i18n.android.btn}
+                </button>
+              </div>
+              <p id="android-waitlist-message" class="mt-3 text-sm font-medium" aria-live="polite"></p>
+            </form>
+            <p class="mt-2 text-xs text-white/70">
+              {i18n.android.privacy}
+              <a href={`/${lang}/privacy/`} class="underline underline-offset-2 hover:text-white">{i18n.nav.privacy}</a>
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -187,4 +242,63 @@ const APP_STORE_URL = 'https://apps.apple.com/tw/app/calthings/id6757834850';
       </a>
     </div>
   </section>
+
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('android-waitlist-form');
+      if (!form) return;
+
+      const emailInput = document.getElementById('android-waitlist-email');
+      const message = document.getElementById('android-waitlist-message');
+      const button = form.querySelector('button[type="submit"]');
+      const defaultButtonText = button.textContent;
+
+      const setMessage = (text, success) => {
+        message.textContent = text;
+        message.className = `mt-3 text-sm font-medium ${success ? 'text-emerald-100' : 'text-red-100'}`;
+      };
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email) {
+          setMessage(form.dataset.invalid, false);
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = form.dataset.submitting;
+        setMessage('', true);
+
+        try {
+          const response = await fetch('/api/android-waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              lang: form.dataset.lang,
+              source: 'landing-hero',
+            }),
+          });
+          const data = await response.json().catch(() => ({}));
+
+          if (response.ok && data.ok) {
+            setMessage(form.dataset.success, true);
+            form.reset();
+          } else if (response.status === 400) {
+            setMessage(form.dataset.invalid, false);
+          } else if (response.status === 503) {
+            setMessage(form.dataset.unavailable, false);
+          } else {
+            setMessage(form.dataset.error, false);
+          }
+        } catch {
+          setMessage(form.dataset.error, false);
+        } finally {
+          button.disabled = false;
+          button.textContent = defaultButtonText;
+        }
+      });
+    })();
+  </script>
 </Layout>

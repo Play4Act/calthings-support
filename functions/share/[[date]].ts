@@ -38,7 +38,7 @@ function escapeHtml(s: string): string {
     ));
 }
 
-const COPY: Record<Lang, { titleWithDate: (d: string) => string; titleBare: string; desc: string; cta: string; lead: string; opening: string; fallback: string }> = {
+const COPY: Record<Lang, { titleWithDate: (d: string) => string; titleBare: string; desc: string; cta: string; lead: string; opening: string; fallback: string; choose: string; androidCta: string; androidOpening: string }> = {
     zh: {
         titleWithDate: d => `CalThings 早安卡・${d}`,
         titleBare: 'CalThings 早安卡',
@@ -47,6 +47,9 @@ const COPY: Record<Lang, { titleWithDate: (d: string) => string; titleBare: stri
         lead: '智慧記帳・輕鬆生活',
         opening: '正在開啟 CalThings…',
         fallback: '若未自動開啟，點此下載 App',
+        choose: '請選擇你的平台',
+        androidCta: '加入 Android 等候名單',
+        androidOpening: 'Android 版即將推出，正在前往等候名單…',
     },
     en: {
         titleWithDate: d => `CalThings Morning Card・${d}`,
@@ -56,6 +59,9 @@ const COPY: Record<Lang, { titleWithDate: (d: string) => string; titleBare: stri
         lead: 'Smart Expense Tracking, Simple Life',
         opening: 'Opening CalThings…',
         fallback: "If it doesn't open, tap to download",
+        choose: 'Choose your platform',
+        androidCta: 'Join the Android waitlist',
+        androidOpening: 'The Android version is coming soon. Taking you to the waitlist…',
     },
     ja: {
         titleWithDate: d => `CalThings 朝の挨拶カード・${d}`,
@@ -65,6 +71,9 @@ const COPY: Record<Lang, { titleWithDate: (d: string) => string; titleBare: stri
         lead: 'スマート家計簿・シンプルライフ',
         opening: 'CalThings を開いています…',
         fallback: '自動で開かない場合はタップしてダウンロード',
+        choose: 'プラットフォームを選択してください',
+        androidCta: 'Android ウェイトリストに登録',
+        androidOpening: 'Android 版は近日公開です。ウェイトリストへ移動します…',
     },
 };
 
@@ -89,6 +98,16 @@ export const onRequest: PagesFunction<Env> = async ({ params, request }) => {
     const title = parsed ? copy.titleWithDate(dateStr) : copy.titleBare;
     const desc = copy.desc;
     const url = parsed ? `${SITE_URL}/share/${raw}` : `${SITE_URL}/share/`;
+    const userAgent = request.headers.get('user-agent') ?? '';
+    const clientPlatform = request.headers.get('sec-ch-ua-platform') ?? '';
+    const isAndroid = /android/i.test(userAgent) || /android/i.test(clientPlatform);
+    const isIOS = /iphone|ipad|ipod/i.test(userAgent) || /ios/i.test(clientPlatform);
+    const waitlistUrl = `${SITE_URL}/${lang}/#android-waitlist`;
+    const redirectUrl = isAndroid ? waitlistUrl : isIOS ? APP_STORE_DEEPLINK : null;
+    const openingText = isAndroid ? copy.androidOpening : isIOS ? copy.opening : copy.choose;
+    const storeCta = `<a class="cta" href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.cta)}</a>`;
+    const androidCta = `<a class="cta secondary" href="${waitlistUrl}">${escapeHtml(copy.androidCta)}</a>`;
+    const ctas = isAndroid ? androidCta : isIOS ? storeCta : `${storeCta}${androidCta}`;
 
     const html = `<!DOCTYPE html>
 <html lang="${htmlLang}">
@@ -113,10 +132,10 @@ export const onRequest: PagesFunction<Env> = async ({ params, request }) => {
 <meta name="twitter:description" content="${escapeHtml(desc)}">
 <meta name="twitter:image" content="${OG_IMAGE}">
 <meta name="apple-itunes-app" content="app-id=6757834850">
-<script>
-// iOS 已安裝 → Universal Link 攔截開 App；未安裝 → 1.5 秒後跳 App Store
-setTimeout(function () { window.location.href = '${APP_STORE_DEEPLINK}'; }, 1500);
-</script>
+${redirectUrl ? `<script>
+// iOS 已安裝 → Universal Link 攔截開 App；未安裝 → 1.5 秒後跳商店；Android → 等候名單
+setTimeout(function () { window.location.href = '${redirectUrl}'; }, 1500);
+</script>` : ''}
 <style>
 :root { color-scheme: light dark; }
 body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; background: linear-gradient(160deg, #2173B3 0%, #409ED9 50%, #73C2ED 100%); color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px; }
@@ -126,7 +145,9 @@ h1 { font-size: 1.8em; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02e
 .date { font-size: 1.05em; opacity: 0.9; margin: 0 0 12px; }
 .opening { font-size: 1em; opacity: 0.95; margin: 0 0 20px; }
 .lead { font-size: 0.9em; opacity: 0.8; margin: 0 0 28px; }
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .cta { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #2173B3; padding: 12px 28px; border-radius: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+.cta.secondary { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.65); }
 .cta:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(0,0,0,0.22); }
 </style>
 </head>
@@ -135,9 +156,9 @@ h1 { font-size: 1.8em; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02e
 <img class="icon" src="/icon-256.png" alt="CalThings">
 <h1>CalThings</h1>
 ${parsed ? `<p class="date">${escapeHtml(dateStr)}</p>` : ''}
-<p class="opening">${escapeHtml(copy.opening)}</p>
+<p class="opening">${escapeHtml(openingText)}</p>
 <p class="lead">${escapeHtml(copy.lead)}</p>
-<a class="cta" href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.cta)}</a>
+<div class="actions">${ctas}</div>
 </div>
 </body>
 </html>`;
@@ -146,6 +167,7 @@ ${parsed ? `<p class="date">${escapeHtml(dateStr)}</p>` : ''}
         headers: {
             'Content-Type': 'text/html; charset=utf-8',
             'Cache-Control': 'public, max-age=300, s-maxage=86400',
+            'Vary': 'Accept-Language, User-Agent, Sec-CH-UA-Platform',
         },
     });
 };
