@@ -43,9 +43,10 @@ async function readPayload(request: Request): Promise<Record<string, unknown> | 
 
 function normalizeEmail(value: unknown): string | null {
   if (typeof value !== 'string') return null;
-  const email = value.trim().toLowerCase();
+  const email = value.trim();
   if (email.length > 254 || !EMAIL_PATTERN.test(email)) return null;
-  return email;
+  const at = email.lastIndexOf('@');
+  return `${email.slice(0, at)}@${email.slice(at + 1).toLowerCase()}`;
 }
 
 function normalizeText(value: unknown, maxLength: number): string | undefined {
