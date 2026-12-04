@@ -79,18 +79,16 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
 
   try {
     const existing = await env.ANDROID_WAITLIST.get(key);
-    if (existing) {
-      return json({ ok: true, duplicate: true });
+    if (!existing) {
+      await env.ANDROID_WAITLIST.put(key, JSON.stringify({
+        email,
+        lang,
+        source,
+        createdAt: new Date().toISOString(),
+      }));
     }
 
-    await env.ANDROID_WAITLIST.put(key, JSON.stringify({
-      email,
-      lang,
-      source,
-      createdAt: new Date().toISOString(),
-    }));
-
-    return json({ ok: true, duplicate: false }, 201);
+    return json({ ok: true });
   } catch (error) {
     console.error('Android waitlist signup failed', error);
     return json({ ok: false, error: 'waitlist_write_failed' }, 500);
