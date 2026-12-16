@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string;
+  icon?: string;
+  /** Small line shown above the title (e.g. a publish date) */
+  eyebrow?: string;
+  /** Small line shown below the title (e.g. "last updated") */
+  subtitle?: string;
+}
+
+const { title, icon, eyebrow, subtitle } = Astro.props;
+---
+
+<div class="px-3 pt-3">
+  <div class="ct-hero-bg relative overflow-hidden rounded-[36px] text-white py-14 px-4 text-center max-w-6xl mx-auto">
+    <div class="ct-dots absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Playful floating shapes -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <span class="absolute left-[8%] top-[22%] w-10 h-10 rounded-full bg-coral/90 animate-float"></span>
+      <span class="absolute left-[16%] bottom-[14%] w-6 h-6 rounded-[8px] bg-mint rotate-12 animate-float-slow"></span>
+      <svg class="absolute right-[10%] top-[18%] w-10 h-10 text-sunshine animate-wiggle" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/>
+      </svg>
+      <span class="absolute right-[18%] bottom-[18%] w-14 h-14 rounded-full border-[6px] border-white/30 animate-float-slow"></span>
+    </div>
+
+    <div class="relative z-10">
+      {icon && (
+        <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-[22px] text-3xl mb-5 shadow-[0_6px_0_rgba(17,72,117,0.25)] -rotate-6">{icon}</div>
+      )}
+      {eyebrow && <p class="ct-eyebrow bg-white/20 text-white mb-3">{eyebrow}</p>}
+      <h1 class="text-3xl sm:text-4xl font-extrabold max-w-xl mx-auto leading-tight">{title}</h1>
+      {subtitle && <p class="ct-eyebrow bg-white/15 text-white/90 mt-4 font-semibold">{subtitle}</p>}
+    </div>
+  </div>
+</div>

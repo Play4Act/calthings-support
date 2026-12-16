@@ -20,18 +20,24 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+<header class="sticky top-0 z-50 bg-warm-white/85 backdrop-blur-xl border-b border-[#EEF0F3]">
   <!-- Row 1: Logo + Nav tabs -->
-  <div class="max-w-5xl mx-auto px-4 h-12 flex items-center gap-3">
-    <a href={`/${lang}/`} class="flex items-center gap-2 shrink-0 font-bold text-ocean-deep text-lg mr-2">
-      <img src="/favicon.png" alt="CalThings" class="w-7 h-7 rounded-lg" />
-      <span class="hidden sm:inline">CalThings</span>
+  <div class="max-w-5xl mx-auto px-4 h-14 flex items-center gap-3">
+    <a href={`/${lang}/`} class="group flex items-center gap-2 shrink-0 font-extrabold tracking-tight text-ink text-lg mr-2">
+      <img src="/favicon.png" alt="CalThings" class="w-8 h-8 rounded-[10px] shadow-sm transition-transform duration-300 ease-[var(--ease-spring)] group-hover:-rotate-12 group-hover:scale-110" />
+      <span class="hidden sm:inline">Cal<span class="text-ocean-blue">Things</span></span>
     </a>
-    <nav class="flex items-center gap-0.5 overflow-x-auto">
+    <nav class="flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
       {navLinks.map(link => (
         <a
           href={link.href}
-          class="px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:text-ocean-deep hover:bg-gray-50"
+          aria-current={link.key === currentPage ? 'page' : undefined}
+          class={[
+            'px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors',
+            link.key === currentPage
+              ? 'bg-ocean-deep text-white'
+              : 'text-gray-500 hover:text-ocean-deep hover:bg-sky',
+          ].join(' ')}
         >
           {link.label}
         </a>
@@ -40,21 +46,23 @@ const navLinks = [
   </div>
 
   <!-- Row 2: Language switcher -->
-  <div class="border-t border-gray-100 bg-gray-50/70">
-    <div class="max-w-5xl mx-auto px-4 h-8 flex items-center gap-1">
-      {LANGS.map(l => (
-        <a
-          href={`/${l}${pathSuffix}`}
-          class={[
-            'px-3 py-0.5 rounded-md text-xs font-semibold transition-colors',
-            l === lang
-              ? 'bg-ocean-deep text-white'
-              : 'text-gray-500 hover:bg-gray-200',
-          ].join(' ')}
-        >
-          {getLangLabel(l)}
-        </a>
-      ))}
+  <div class="border-t border-[#EEF0F3]/80">
+    <div class="max-w-5xl mx-auto px-4 h-9 flex items-center">
+      <div class="inline-flex items-center gap-0.5 rounded-full bg-[#F1F3F5] p-0.5">
+        {LANGS.map(l => (
+          <a
+            href={`/${l}${pathSuffix}`}
+            class={[
+              'px-3 py-0.5 rounded-full text-xs font-bold transition-all',
+              l === lang
+                ? 'bg-white text-ocean-deep shadow-sm'
+                : 'text-gray-400 hover:text-gray-700',
+            ].join(' ')}
+          >
+            {getLangLabel(l)}
+          </a>
+        ))}
+      </div>
     </div>
   </div>
 </header>

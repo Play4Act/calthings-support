@@ -9,13 +9,16 @@ const { lang } = Astro.props;
 const i18n = t[lang];
 ---
 
-<footer class="border-t border-gray-100 bg-white mt-12">
-  <div class="max-w-5xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-    <p>{i18n.footer.rights}</p>
-    <div class="flex items-center gap-4">
-      <a href={`/${lang}/terms/`} class="hover:text-ocean-blue transition-colors">{i18n.nav.terms}</a>
-      <a href={`/${lang}/privacy/`} class="hover:text-ocean-blue transition-colors">{i18n.nav.privacy}</a>
-      <a href="mailto:support@calthings.app" class="hover:text-ocean-blue transition-colors">support@calthings.app</a>
+<footer class="mt-16 bg-white rounded-t-[40px] border-t border-[#EEF0F3]">
+  <div class="max-w-5xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-sm text-gray-500">
+    <div class="flex items-center gap-2.5">
+      <img src="/favicon.png" alt="" class="w-7 h-7 rounded-lg" />
+      <p>{i18n.footer.rights}</p>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <a href={`/${lang}/terms/`} class="px-3 py-1.5 rounded-full hover:bg-sky hover:text-ocean-deep transition-colors">{i18n.nav.terms}</a>
+      <a href={`/${lang}/privacy/`} class="px-3 py-1.5 rounded-full hover:bg-sky hover:text-ocean-deep transition-colors">{i18n.nav.privacy}</a>
+      <a href="mailto:support@calthings.app" class="px-3 py-1.5 rounded-full bg-[#F5F6F8] font-medium text-gray-600 hover:bg-sky hover:text-ocean-deep transition-colors">support@calthings.app</a>
     </div>
   </div>
 </footer>

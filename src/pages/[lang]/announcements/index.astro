@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../../components/PageHeader.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { t, LANGS, type Lang } from '../../../i18n';
 import { getCollection } from 'astro:content';
@@ -18,14 +19,11 @@ const posts = allPosts
 ---
 
 <Layout lang={lang} title={i18n.announcements.title} currentPage="announcements">
-  <div class="bg-gradient-to-br from-ocean-deep via-ocean-blue to-ocean-light text-white py-12 px-4 text-center">
-    <div class="inline-flex items-center justify-center w-14 h-14 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl text-2xl mb-4">📢</div>
-    <h1 class="text-3xl font-extrabold tracking-tight">{i18n.announcements.title}</h1>
-  </div>
+  <PageHeader icon="📢" title={i18n.announcements.title} />
 
   <div class="max-w-2xl mx-auto px-4 py-10">
     {posts.length === 0 ? (
-      <div class="bg-white rounded-2xl p-12 text-center shadow-sm border border-gray-100">
+      <div class="ct-card p-12 text-center">
         <p class="text-5xl mb-4">📭</p>
         <p class="text-gray-500">{i18n.announcements.empty}</p>
       </div>
@@ -34,14 +32,14 @@ const posts = allPosts
         {posts.map(post => {
           const slug = post.id.replace(`${lang}/`, '');
           return (
-            <a href={`/${lang}/announcements/${slug}/`} class="block bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:border-ocean-foam hover:shadow-md transition-all duration-200 group">
-              <p class="text-xs text-gray-400 mb-2 flex items-center gap-1.5">
+            <a href={`/${lang}/announcements/${slug}/`} class="ct-card ct-pop block p-6 hover:border-ocean-foam group">
+              <p class="ct-eyebrow bg-lemon text-[#9A7200] mb-3">
                 <span>📅</span>
                 {i18n.announcements.publishedOn} {post.data.date}
               </p>
-              <h2 class="text-base font-bold text-gray-800 group-hover:text-ocean-deep transition-colors mb-2">{post.data.title}</h2>
+              <h2 class="text-lg font-extrabold text-ink group-hover:text-ocean-deep transition-colors mb-1.5">{post.data.title}</h2>
               <p class="text-sm text-gray-500 line-clamp-2">{post.data.summary}</p>
-              <p class="mt-3 text-sm text-ocean-blue font-medium">{i18n.announcements.readMore} →</p>
+              <p class="mt-4 inline-flex items-center gap-1 text-sm text-ocean-deep font-bold">{i18n.announcements.readMore} <span class="transition-transform duration-300 group-hover:translate-x-1">→</span></p>
             </a>
           );
         })}

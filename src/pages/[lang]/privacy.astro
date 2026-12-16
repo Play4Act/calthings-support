@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
 import Layout from '../../layouts/Layout.astro';
 import { t, LANGS, type Lang } from '../../i18n';
 
@@ -11,15 +12,11 @@ const i18n = t[lang];
 ---
 
 <Layout lang={lang} title={i18n.privacy.title} currentPage="privacy">
-  <div class="bg-gradient-to-br from-ocean-deep via-ocean-blue to-ocean-light text-white py-12 px-4 text-center">
-    <div class="inline-flex items-center justify-center w-14 h-14 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl text-2xl mb-4">🔒</div>
-    <h1 class="text-3xl font-extrabold tracking-tight">{i18n.privacy.title}</h1>
-    <p class="text-white/70 text-sm mt-2">{i18n.privacy.updated}</p>
-  </div>
+  <PageHeader icon="🔒" title={i18n.privacy.title} subtitle={i18n.privacy.updated} />
 
   <div class="max-w-2xl mx-auto px-4 py-10">
-    <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 prose prose-sm max-w-none
-      prose-headings:text-gray-800 prose-headings:font-bold prose-headings:mt-6 prose-headings:mb-2
+    <div class="ct-card p-7 sm:p-9 prose prose-sm max-w-none
+      prose-headings:text-ink prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:mt-8 prose-headings:mb-3 prose-h2:text-lg prose-h2:pl-3 prose-h2:border-l-4 prose-h2:border-sunshine
       prose-p:text-gray-600 prose-p:leading-relaxed
       prose-a:text-ocean-blue
       prose-ul:text-gray-600 prose-li:marker:text-ocean-blue
