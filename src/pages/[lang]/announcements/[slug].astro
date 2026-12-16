@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../../components/PageHeader.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { t, LANGS, type Lang } from '../../../i18n';
 import { getCollection, render } from 'astro:content';
@@ -22,18 +23,15 @@ const { Content } = await render(post);
 ---
 
 <Layout lang={lang} title={post.data.title} currentPage="announcements">
-  <div class="bg-gradient-to-br from-ocean-deep via-ocean-blue to-ocean-light text-white py-12 px-4 text-center">
-    <p class="text-white/70 text-sm mb-2">{i18n.announcements.publishedOn} {post.data.date}</p>
-    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight max-w-xl mx-auto">{post.data.title}</h1>
-  </div>
+  <PageHeader eyebrow={`${i18n.announcements.publishedOn} ${post.data.date}`} title={post.data.title} />
 
   <div class="max-w-2xl mx-auto px-4 py-10">
-    <a href={`/${lang}/announcements/`} class="inline-flex items-center text-sm text-ocean-blue font-medium mb-6 hover:underline">
+    <a href={`/${lang}/announcements/`} class="inline-flex items-center px-4 py-2 rounded-full bg-white border border-[#EEF0F3] text-sm text-ocean-deep font-bold mb-6 hover:bg-sky transition-colors">
       {i18n.announcements.backToList}
     </a>
 
-    <article class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 prose prose-sm max-w-none
-      prose-headings:text-gray-800 prose-headings:font-bold
+    <article class="ct-card p-7 sm:p-9 prose prose-sm max-w-none
+      prose-headings:text-ink prose-headings:font-extrabold prose-headings:tracking-tight prose-img:rounded-3xl
       prose-p:text-gray-600 prose-p:leading-relaxed
       prose-a:text-ocean-blue prose-a:no-underline hover:prose-a:underline
       prose-strong:text-gray-800
@@ -42,7 +40,7 @@ const { Content } = await render(post);
     </article>
 
     <div class="mt-6 text-center">
-      <a href={`/${lang}/announcements/`} class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-ocean-blue transition-colors">
+      <a href={`/${lang}/announcements/`} class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-gray-500 hover:bg-sky hover:text-ocean-deep transition-colors">
         {i18n.announcements.backToList}
       </a>
     </div>
