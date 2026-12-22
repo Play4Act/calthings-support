@@ -9,12 +9,30 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params as { lang: Lang };
 const i18n = t[lang];
+const scope = {
+  zh: {
+    description: '本頁說明 CalThings iOS 版與官網 Android 等候名單的資料處理方式。Android 應用程式另有隱私權政策。',
+    link: '查看 Android 版隱私權政策',
+  },
+  en: {
+    description: 'This page covers CalThings for iOS and the Android waitlist on this website. The Android app has a separate privacy policy.',
+    link: 'Read the Android privacy policy',
+  },
+  ja: {
+    description: 'このページは CalThings の iOS 版と当サイトの Android ウェイトリストを対象としています。Android 版アプリには別のポリシーが適用されます。',
+    link: 'Android 版プライバシーポリシーを見る',
+  },
+}[lang];
 ---
 
-<Layout lang={lang} title={i18n.privacy.title} currentPage="privacy">
+<Layout lang={lang} title={i18n.privacy.title} description={scope.description} currentPage="privacy">
   <PageHeader icon="🔒" title={i18n.privacy.title} subtitle={i18n.privacy.updated} />
 
   <div class="max-w-2xl mx-auto px-4 py-10">
+    <aside class="mb-6 rounded-[28px] bg-sky px-6 py-6 text-center sm:px-9">
+      <p class="mb-4 text-sm leading-relaxed text-ink">{scope.description}</p>
+      <a class="ct-btn ct-btn-primary text-sm" href={`/${lang}/android-privacy/`}>{scope.link}</a>
+    </aside>
     <div class="ct-card p-7 sm:p-9 prose prose-sm max-w-none
       prose-headings:text-ink prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:mt-8 prose-headings:mb-3 prose-h2:text-lg prose-h2:pl-3 prose-h2:border-l-4 prose-h2:border-sunshine
       prose-p:text-gray-600 prose-p:leading-relaxed
@@ -24,8 +42,8 @@ const i18n = t[lang];
 
       {lang === 'zh' && (
         <>
-          <h2>概述</h2>
-          <p>CalThings（以下稱「本應用程式」）深度重視您的隱私權。本隱私權政策說明我們如何處理您的個人資訊。</p>
+          <h2>iOS 版概述</h2>
+          <p>以下「本應用程式」指 CalThings iOS 版。除官網等候名單一節外，本頁說明均適用於 iOS 版。</p>
 
           <h2>資料收集</h2>
           <ul>
@@ -42,7 +60,7 @@ const i18n = t[lang];
             <li>支援 CSV 匯出功能，讓您完全控制自己的資料</li>
           </ul>
 
-          <h2>Android 等候名單</h2>
+          <h2 id="android-waitlist" class="scroll-mt-28">Android 等候名單</h2>
           <p>如果您在 calthings.app 的 Android 等候名單留下 email，我們會收集 email、語系、報名來源與報名時間，只用於 Android 版上架通知。</p>
           <ul>
             <li><strong>儲存位置</strong> — Cloudflare KV</li>
@@ -100,8 +118,8 @@ const i18n = t[lang];
 
       {lang === 'en' && (
         <>
-          <h2>Overview</h2>
-          <p>CalThings (hereinafter referred to as "the App") deeply values your privacy. This Privacy Policy explains how we handle your personal information.</p>
+          <h2>iOS overview</h2>
+          <p>“The App” means CalThings for iOS. Except for the website waitlist section, the statements on this page apply to the iOS app.</p>
 
           <h2>Data Collection</h2>
           <ul>
@@ -118,7 +136,7 @@ const i18n = t[lang];
             <li>CSV export features let you fully control your own data</li>
           </ul>
 
-          <h2>Android Waitlist</h2>
+          <h2 id="android-waitlist" class="scroll-mt-28">Android Waitlist</h2>
           <p>If you join the Android waitlist on calthings.app, we collect your email address, language, signup source, and signup time only to notify you when the Android version launches.</p>
           <ul>
             <li><strong>Storage</strong> — Cloudflare KV</li>
@@ -176,8 +194,8 @@ const i18n = t[lang];
 
       {lang === 'ja' && (
         <>
-          <h2>概要</h2>
-          <p>CalThings（以下「本アプリ」）はお客様のプライバシーを大切にしています。このプライバシーポリシーは、個人情報の取り扱い方法について説明します。</p>
+          <h2>iOS 版の概要</h2>
+          <p>以下「本アプリ」とは CalThings の iOS 版を指します。ウェイトリストの項目を除き、このページの説明は iOS 版に適用されます。</p>
 
           <h2>データ収集</h2>
           <ul>
@@ -194,7 +212,7 @@ const i18n = t[lang];
             <li>CSVエクスポート機能でお客様のデータを完全に管理できます</li>
           </ul>
 
-          <h2>Android ウェイトリスト</h2>
+          <h2 id="android-waitlist" class="scroll-mt-28">Android ウェイトリスト</h2>
           <p>calthings.app の Android ウェイトリストに登録された場合、メールアドレス、言語、登録元、登録日時を収集し、Android 版公開のお知らせにのみ使用します。</p>
           <ul>
             <li><strong>保存場所</strong> — Cloudflare KV</li>

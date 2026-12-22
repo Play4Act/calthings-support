@@ -1,0 +1,200 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import Layout from '../../layouts/Layout.astro';
+import { LANGS, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map(lang => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const contact = 'play4act.app@gmail.com';
+const copy = {
+  zh: {
+    title: 'Android 版隱私權政策',
+    updated: '最後更新日期：2026 年 12 月 23 日',
+    deletion: '如何申請刪除資料',
+    description: 'CalThings Android 版將帳本和記事保存在裝置上，基本記帳與記事可離線使用。以下說明哪些資料會在啟動時或使用特定功能時傳出，以及如何管理和刪除資料。',
+    ios: 'iOS 版隱私權政策',
+    waitlist: '官網 Android 等候名單',
+  },
+  en: {
+    title: 'Android Privacy Policy',
+    updated: 'Last updated: December 23, 2026',
+    deletion: 'How to request data deletion',
+    description: 'CalThings for Android stores your ledger and notes on your device. You can record transactions and notes offline. This policy explains what leaves your device at startup or when you use specific features, and how to manage or delete your data.',
+    ios: 'iOS privacy policy',
+    waitlist: 'Website Android waitlist',
+  },
+  ja: {
+    title: 'Android 版プライバシーポリシー',
+    updated: '最終更新日：2026年12月23日',
+    deletion: 'データの削除を依頼する方法',
+    description: 'CalThings の Android 版は家計簿とメモを端末に保存します。基本的な収支やメモの記録はオフラインでもできます。ここでは、起動時や特定の機能の利用時に端末から送信される情報と、データの管理・削除方法を説明します。',
+    ios: 'iOS 版プライバシーポリシー',
+    waitlist: '当サイトの Android ウェイトリスト',
+  },
+}[lang];
+---
+
+<Layout lang={lang} title={copy.title} description={copy.description} currentPage="android-privacy">
+  <PageHeader eyebrow="CalThings 3.1.0 (2)" title={copy.title} subtitle={copy.updated} />
+
+  <div class="max-w-2xl mx-auto px-4 py-10">
+    <article class="ct-card p-7 sm:p-9 prose prose-sm max-w-none
+      prose-headings:text-ink prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:mt-8 prose-headings:mb-3 prose-h2:text-lg prose-h2:pl-3 prose-h2:border-l-4 prose-h2:border-sunshine
+      prose-p:text-gray-600 prose-p:leading-relaxed
+      prose-a:text-ocean-deep prose-a:break-words
+      prose-ul:text-gray-600 prose-li:marker:text-ocean-blue
+      prose-strong:text-gray-800">
+      <p class="text-base">{copy.description}</p>
+      <a href="#data-deletion">{copy.deletion}</a>
+
+      {lang === 'zh' && (
+        <>
+          <h2>裝置上的資料與權限</h2>
+          <p>您輸入的收支、預算、帳戶、投資、貸款、旅行分帳、店家、親友資料、記事、提醒與附加照片，會留在本機供記錄、查詢和分析。一般記帳與記事不會自動把整份帳本或記事同步到 CalThings 伺服器。</p>
+          <ul>
+            <li>相機用於拍照和掃描，您也可以用系統選擇器加入照片或檔案。日曆和相容的待辦服務可授權讀取，以顯示行程、匯入日曆或查看待辦。</li>
+            <li>通知權限用於顯示提醒和推播。概略位置用於附近店家和地圖。這些權限均可在 Android 設定中撤回；拒絕授權仍可基本記帳和記事。</li>
+          </ul>
+
+          <h2>啟動時的連線與使用分析</h2>
+          <p>App 啟動時會啟用 <a href="https://firebase.google.com/support/privacy">Google Firebase</a>。網路服務會收到連線的 IP 位址；即使未授予定位權限，<a href="https://support.google.com/analytics/answer/11582702">Analytics</a> 仍可據此推估大致地區。</p>
+          <ul>
+            <li><strong>Analytics 與 Crashlytics：</strong>透過畫面瀏覽、功能操作、訂閱與還原事件（如商品代號和還原結果）、當機堆疊和診斷資料，了解功能使用情況並排查錯誤。這些服務會處理裝置型號、系統與 App 版本、安裝或應用程式執行個體識別碼。</li>
+            <li><strong>Remote Config、Cloud Messaging 與 In-App Messaging：</strong>透過安裝識別碼、語言、推播權杖等資料取得設定、傳送更新和公告。關閉通知顯示不會停止權杖註冊或分析。App 也可能下載辨識關鍵字、股票名稱、背景和公告圖片。</li>
+          </ul>
+
+          <h2>掃描、翻譯與選用 AI</h2>
+          <p>一般文字和 QR Code 辨識、品名翻譯在裝置上執行。部分模型需下載。<a href="https://developers.google.com/ml-kit/android-data-disclosure">Google ML Kit</a> 可能傳送裝置與 App 資訊、識別碼、語言、模型下載或使用事件、效能和錯誤資料，用於診斷與使用分析。</p>
+          <p>「設定 → AI 智慧功能」預設關閉。您可分別同意 Google 和 Anthropic 的雲端處理。依功能與授權，App 可能將所選問題、收支、預算、投資或負債摘要、比率及分類名稱等傳至 Google Gemini（透過 Firebase AI Logic，限會員）或 Anthropic Claude，產生分析或解說。請避免在品名或分類中填入敏感資訊。</p>
+          <ul>
+            <li>收據 AI 可在裝置上處理，或將辨識出的文字和品名送至 Claude；不會送至雲端 Gemini。股票截圖的 AI 辨識只在本機進行。另行回報時可選擇附圖，詳見下節。</li>
+            <li>使用 Claude 需自備 API 金鑰（BYOK）。App 會用固定測試文字向 Anthropic 驗證金鑰，通過後在裝置上加密儲存，且不納入 App 備份。金鑰用於向 Anthropic 驗證請求，可能產生 API 費用。</li>
+            <li>關閉 AI 總開關會撤回兩家雲端服務的同意；也可另行移除金鑰。這不會刪除已送出的資料，服務商依各自條款處理和保留資料。</li>
+          </ul>
+
+          <h2>自願提供辨識回報</h2>
+          <p>若您同意並按下「送出」，App 會透過 HTTPS 將本次收據、發票 QR Code、效期或股票辨識結果送至 Firebase Firestore，協助改善辨識。內容可能含店名、品項、金額、日期或交易明細，以及您填寫的期望結果、回報類型、時間、隨機產生的識別碼、機型、語系和版本資訊。</p>
+          <p>選取的照片（預設關閉）與解析紀錄（預設開啟，含筆數及狀態）會上傳至 Firebase Cloud Storage。每次可調整附件，送出前請檢查有無敏感內容。也可只儲存回報檔案；若改用郵件寄送，郵件服務商會處理寄件地址、內容和附件。</p>
+          <p>回報資料標記為 365 天後到期，附件的預定保留期為 30 天。<strong>無法確認伺服器會按期自動刪除。</strong>「設定 → 回報 → 辨識回報設定 → 重置回報設定」只會清除本機的同意、偏好和隨機識別碼，不會刪除已送出的回報。</p>
+
+          <h2>店家、地圖與行情</h2>
+          <p>授予權限後，選擇或新增店家時可能自動取得前景概略位置。新增店家時，輸入兩個字元以上，系統就可能把店名和附近範圍送交裝置的地理編碼服務取得建議。查詢地址或反查位置也可能傳送地址或座標。載入 OpenStreetMap 圖磚會讓服務得知顯示區域。</p>
+          <p>App 可能在啟動時更新匯率，或在查看投資分析時更新台股收盤價。匯率來自 ExchangeRate-API 或 Frankfurter；股價來自臺灣證券交易所與櫃買中心。App 下載公開行情表後在本機比對，不會為取得報價而上傳您的持股明細。</p>
+
+          <h2>訂閱與廣告</h2>
+          <p>Google Play 處理訂閱付款。App 向 Google Play 查詢商品和購買狀態、用購買權杖確認交易，並在本機保存已購商品代號和查詢時間，以提供或還原會員權益。解除安裝不會取消訂閱，請至 Google Play 管理。CalThings 不使用第三方廣告服務，並停用 Analytics 的廣告 ID 收集。</p>
+
+          <h2>備份、分享與刪除</h2>
+          <p>本機記錄會保留至您刪除記錄、清除 App 儲存空間或解除安裝為止。<strong>CSV 匯出與完整備份未加密</strong>，可能含財務資料、記事或照片。若啟用自動資料夾備份、選擇雲端資料夾或分享檔案、圖卡和行程，您選擇的服務商或收件人可能取得相關內容。請限制存取，並在目的地另行刪除副本。</p>
+          <p>清除本機資料不會刪除已傳送的回報、郵件、雲端服務紀錄或 Google Play 交易。各服務的保留期限取決於資料類型、服務設定及其政策。</p>
+
+          <h2 id="data-deletion" class="scroll-mt-28">聯絡與資料刪除申請</h2>
+          <p>使用本 App 不需要建立 CalThings 帳戶。您可以申請刪除先前送出的辨識回報、附件或客服信件。若無法辨識該筆資料，可能需要您提供更多線索。Google Play 的交易紀錄與其他業者直接保管的資料，請向該業者申請處理。</p>
+          <p>如需查詢、更正或刪除 CalThings 所持有的資料，請來信 <a href={`mailto:${contact}`}>{contact}</a>。請註明 Android 版、資料類型及大致日期；若有回報編號，請一併提供。請勿附上 API 金鑰或完整帳本。我們會使用您的電子郵件地址、來信內容和附件處理請求。</p>
+        </>
+      )}
+
+      {lang === 'en' && (
+        <>
+          <h2>Local records and permissions</h2>
+          <p>The app keeps transactions, budgets, accounts, investments, loans, trip splits, stores, family details, notes, reminders and attached photos on your device so you can review and analyze them. Recording a transaction or note does not automatically sync your ledger or notes to a CalThings server.</p>
+          <ul>
+            <li>The camera is used for photos and scans. You can also select photos and files with the system picker. Optional read access lets you view or import calendar events and view tasks from compatible services.</li>
+            <li>Notifications display reminders and push messages. Approximate location helps with maps and nearby stores. You can revoke these permissions in Android settings and still record transactions and notes.</li>
+          </ul>
+
+          <h2>Startup, analytics and diagnostics</h2>
+          <p><a href="https://firebase.google.com/support/privacy">Google Firebase</a> starts with the app. Online services receive the IP address of your connection. <a href="https://support.google.com/analytics/answer/11582702">Analytics</a> can use it to infer a general location even if you deny location permission.</p>
+          <ul>
+            <li><strong>Analytics and Crashlytics</strong> process screen views, feature use, subscription and restore events (such as product IDs and restore outcomes), crash stack traces and diagnostics to measure usage and troubleshoot problems. They also process device model, OS and app versions, and installation or app instance IDs.</li>
+            <li><strong>Remote Config, Cloud Messaging and In-App Messaging</strong> use data such as installation IDs, language and messaging tokens to retrieve settings and deliver updates and announcements. Turning off notification display does not stop token registration or analytics. The app may also download recognition keywords, stock names, backgrounds and announcement images.</li>
+          </ul>
+
+          <h2>Scanning, translation and optional AI</h2>
+          <p>Standard text and QR recognition and item translation run on your device. Some models require a download. <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google ML Kit</a> may send device and app information, identifiers, languages, model download and usage events, performance metrics and errors for diagnostics and usage analysis.</p>
+          <p>AI is off by default under Settings → AI Features. You can consent separately to Google and Anthropic cloud processing. Depending on the feature and your choices, the app may send a selected question, financial summaries (income, expenses, budgets, investments or debt), ratios and category names to Google Gemini via Firebase AI Logic (members only) or Anthropic Claude for analysis or explanations. Avoid sensitive details in item and category names.</p>
+          <ul>
+            <li>Receipt AI can run locally or send recognized text and item names to Claude, not cloud Gemini. AI recognition of stock screenshots runs only on your device. Attaching an image to a report is a separate choice, described below.</li>
+            <li>Claude requires your own API key (BYOK). The app verifies it with Anthropic using fixed test text, then stores it encrypted on your device and excludes it from app backups. The key authenticates requests to Anthropic. API charges may apply.</li>
+            <li>Turning off AI withdraws consent for both cloud providers. You can also remove your key separately. Neither action deletes previous submissions. Providers process and retain data under their own terms.</li>
+          </ul>
+
+          <h2>Optional scan reports</h2>
+          <p>If you consent and tap Send, the app sends the current receipt, invoice QR, expiry date or stock scan result to Firebase Firestore over HTTPS to improve recognition. Reports can include store and item names, amounts, dates or trade details, your expected result, report type, timestamp, random IDs, device model, locale and version information.</p>
+          <p>Selected photos (off by default) and parser logs (on by default, containing counts and status) go to Firebase Cloud Storage. You can change attachments for each report. Check them for sensitive information before sending. You can save a report as a file instead. If you send it by email, your mail provider handles your address, message and attachments.</p>
+          <p>Report metadata is marked to expire after 365 days. The target retention period for attachments is 30 days. <strong>We cannot confirm automatic deletion on those dates.</strong> Settings → Report → Recognition report settings → Reset report settings clears local consent, preferences and the random ID, not reports already sent.</p>
+
+          <h2>Stores, maps and market data</h2>
+          <p>With permission, the app may automatically obtain your approximate location while you select or add a store. When adding a store, typing two or more characters may send the name and a nearby search area to your device’s geocoding service for suggestions. Address and reverse lookups may send addresses or coordinates. Requests for OpenStreetMap tiles reveal the area in view.</p>
+          <p>The app may update exchange rates at startup and Taiwan closing prices when you view investment analysis. It downloads public rates from ExchangeRate-API or Frankfurter and price tables from the Taiwan Stock Exchange and Taipei Exchange. It matches holdings locally rather than sending your portfolio to request quotes.</p>
+
+          <h2>Subscriptions and advertising</h2>
+          <p>Google Play processes subscription payments. The app queries products and purchase status, acknowledges purchases with Google Play using purchase tokens, and stores owned product IDs and the last check time locally to grant or restore access. Uninstalling does not cancel a subscription. Manage it in Google Play. CalThings uses no third-party advertising services and disables advertising ID collection in Analytics.</p>
+
+          <h2>Backups, sharing and deletion</h2>
+          <p>Local records remain until you delete them, clear app storage or uninstall. <strong>CSV exports and full backups are not encrypted</strong> and may include financial data, notes and photos. If you enable automatic folder backups, choose a cloud folder or share files, cards or schedules, the provider or recipient you choose may receive that content. Restrict access and delete copies separately at their destination.</p>
+          <p>Clearing local data does not erase submitted reports, email, cloud service records or Google Play transactions. Retention varies by data type, service settings and provider policy.</p>
+
+          <h2 id="data-deletion" class="scroll-mt-28">Contact and data deletion requests</h2>
+          <p>No CalThings account is required. You can request deletion of scan reports, attachments or support emails you previously sent us. We may need more details to locate the record. Contact Google Play about its transaction records or the relevant provider about records it holds directly.</p>
+          <p>To ask about, correct or delete information held by CalThings, email <a href={`mailto:${contact}`}>{contact}</a>. Mention Android, the type of data and the approximate date. Include the report ID if available. Do not send API keys or a full ledger. We use your email address, message and attachments to handle your request.</p>
+        </>
+      )}
+
+      {lang === 'ja' && (
+        <>
+          <h2>端末内のデータと権限</h2>
+          <p>収支、予算、口座、投資、ローン、旅行の割り勘、店舗、家族や友人の情報、メモ、リマインダー、添付写真は、記録・検索・分析のため端末に保存します。収支やメモを記録しても、家計簿やメモ全体が CalThings のサーバーに自動同期されることはありません。</p>
+          <ul>
+            <li>カメラは撮影やスキャンに使います。端末の選択画面から写真やファイルを選ぶこともできます。読み取りを許可すると、カレンダーの予定の表示・取り込みや、対応サービスのタスクの表示ができます。</li>
+            <li>通知はリマインダーやプッシュ通知の表示に、おおよその位置情報は地図や付近の店舗の検索に使います。これらの権限は Android の設定で取り消せます。許可しなくても基本的な収支やメモの記録はできます。</li>
+          </ul>
+
+          <h2>起動時の通信、利用分析と診断</h2>
+          <p>起動時に <a href="https://firebase.google.com/support/privacy">Google Firebase</a> が有効になります。通信先には接続元の IP アドレスが伝わります。位置情報の利用を許可しなくても、<a href="https://support.google.com/analytics/answer/11582702">Analytics</a> は IP アドレスからおおよその地域を推定できます。</p>
+          <ul>
+            <li><strong>Analytics と Crashlytics：</strong>利用状況の把握や不具合の調査のため、画面の閲覧、機能の利用、定期購入・復元のイベント（商品 ID や復元結果など）、クラッシュ時のスタックトレースや診断情報を処理します。機種、OS・アプリのバージョン、インストール ID やアプリインスタンス ID も処理します。</li>
+            <li><strong>Remote Config、Cloud Messaging、In-App Messaging：</strong>設定の取得や更新情報・お知らせの配信に、インストール ID、言語、通知トークンなどを使います。通知の表示をオフにしても、トークンの登録や利用分析は停止しません。認識用のキーワード、銘柄名、背景やお知らせの画像をダウンロードすることもあります。</li>
+          </ul>
+
+          <h2>スキャン、翻訳と任意の AI 機能</h2>
+          <p>通常の文字・QR コード認識と品名の翻訳は端末上で行います。一部のモデルはダウンロードが必要です。<a href="https://developers.google.com/ml-kit/android-data-disclosure">Google ML Kit</a> は診断・利用分析のため、端末やアプリの情報、識別子、言語、モデルのダウンロードや利用状況、性能指標、エラー情報を送信する場合があります。</p>
+          <p>「設定 → AI機能」は初期状態ではオフです。Google と Anthropic のクラウド処理には個別に同意できます。機能と同意内容に応じ、分析や解説のため、選んだ質問、収支・予算・投資・負債の集計、比率、カテゴリ名などを Google Gemini（Firebase AI Logic 経由、会員限定）または Anthropic Claude に送信する場合があります。品名やカテゴリ名に機密情報を含めないでください。</p>
+          <ul>
+            <li>レシートの AI 処理は端末上で行うか、認識した文字や品名を Claude に送ります。クラウド版 Gemini には送りません。株式取引のスクリーンショットの AI 認識は端末上でのみ行います。次の項目で説明する報告への画像添付は別途選べます。</li>
+            <li>Claude にはご自身の API キー（BYOK）が必要です。固定のテスト文で Anthropic にキーの有効性を確認後、端末に暗号化して保存し、アプリのバックアップからは除外します。キーは Anthropic へのリクエストの認証に使用し、API 利用料が発生する場合があります。</li>
+            <li>AI をオフにすると両社への同意が取り消されます。キーは別途削除できます。いずれも送信済みのデータは削除しません。各社の規約に従って処理・保存されます。</li>
+          </ul>
+
+          <h2>任意の認識結果の報告</h2>
+          <p>同意のうえ「送信」を押すと、認識精度の改善のため、今回のレシート、電子インボイスの QR コード、期限、株式取引の認識結果を HTTPS で Firebase Firestore に送信します。店舗名、品名、金額、日付や取引明細、入力した期待する結果、報告の種類、日時、ランダムな識別子、機種、言語・地域、バージョン情報が含まれる場合があります。</p>
+          <p>選択した写真（初期設定はオフ）と解析ログ（初期設定はオン、件数と解析状態を含む）は Firebase Cloud Storage に送信されます。添付内容は毎回変更できます。送信前に機密情報がないか確認してください。報告をファイルに保存するだけでも構いません。メールで送る場合は、メール事業者が送信元アドレス、本文、添付ファイルを処理します。</p>
+          <p>報告のメタデータには 365 日後の有効期限を設定し、添付ファイルの保存期間は 30 日を目安としています。<strong>期限どおりに自動削除されることは確認できていません。</strong>「設定 → 報告 → 認識報告設定 → 報告設定をリセット」で消去されるのは端末内の同意、設定、ランダムな識別子のみで、送信済みの報告は削除されません。</p>
+
+          <h2>店舗、地図と相場情報</h2>
+          <p>許可済みの場合、店舗の選択・追加中におおよその現在地を自動取得することがあります。店舗の追加時に 2 文字以上入力すると、候補を表示するために店舗名や周辺の検索範囲が端末のジオコーディングサービスに送られる場合があります。住所検索や逆引きでは住所や座標が送られることがあります。OpenStreetMap の地図タイルを読み込むと、表示範囲が配信元に伝わります。</p>
+          <p>起動時に為替レートを、投資分析の表示時に台湾株の終値を更新することがあります。ExchangeRate-API または Frankfurter から公開為替レートを、台湾証券取引所と台北取引所から株価一覧を取得します。銘柄は端末で照合し、株価の取得のために保有明細を送信することはありません。</p>
+
+          <h2>定期購入と広告</h2>
+          <p>定期購入の決済は Google Play が処理します。アプリは商品と購入状況を照会し、購入トークンで Google Play に購入を確認します。会員資格の付与・復元のため、購入済みの商品 ID と確認日時を端末に保存します。アンインストールしても定期購入は解約されません。Google Play で管理してください。CalThings は第三者の広告サービスを使用せず、Analytics の広告 ID 収集を無効にしています。</p>
+
+          <h2>バックアップ、共有と削除</h2>
+          <p>端末内の記録は、個別に削除するか、アプリのストレージを消去するか、アンインストールするまで残ります。<strong>CSV 出力と完全バックアップは暗号化されません。</strong>財務情報、メモ、写真が含まれる場合があります。フォルダへの自動バックアップを有効にする場合、クラウドを保存先に選ぶ場合、ファイル・カード・予定を共有する場合は、選んだ事業者や共有相手に内容が渡ることがあります。アクセスを制限し、不要なコピーは保存先で別途削除してください。</p>
+          <p>端末内のデータを消去しても、送信済みの報告、メール、クラウドサービスの記録、Google Play の取引は削除されません。保存期間はデータの種類、サービスの設定、各社の方針により異なります。</p>
+
+          <h2 id="data-deletion" class="scroll-mt-28">お問い合わせとデータ削除のご依頼</h2>
+          <p>CalThings のアカウント登録は不要です。送信済みの認識結果の報告、添付ファイル、サポート宛てのメールについて削除を依頼できます。記録の特定のため、追加の情報をお願いする場合があります。Google Play の取引記録や外部事業者が直接保管するデータについては、各事業者にお問い合わせください。</p>
+          <p>CalThings が保有する情報の照会・訂正・削除は <a href={`mailto:${contact}`}>{contact}</a> までご連絡ください。Android 版であること、データの種類、おおよその日付、分かる場合は報告 ID をお知らせください。API キーや家計簿全体は送らないでください。メールアドレス、本文、添付ファイルはご依頼への対応に使用します。</p>
+        </>
+      )}
+
+      <p class="flex flex-wrap gap-x-5 gap-y-2 border-t border-gray-200 pt-5">
+        <a href={`/${lang}/privacy/`}>{copy.ios}</a>
+        <a href={`/${lang}/privacy/#android-waitlist`}>{copy.waitlist}</a>
+      </p>
+    </article>
+  </div>
+</Layout>
